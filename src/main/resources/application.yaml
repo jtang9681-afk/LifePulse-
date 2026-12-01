@@ -1,0 +1,85 @@
+  server:
+    port: 8081
+  spring:
+    autoconfigure:
+      exclude:
+        - org.springframework.ai.mcp.server.autoconfigure.McpWebFluxServerAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+        - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+    rabbitmq:
+      publisher-confirm-type: correlated
+      publisher-returns: true
+      template:
+        mandatory: true
+      listener:
+        simple:
+          auto-startup: ${RABBITMQ_ENABLED:false}
+          acknowledge-mode: manual
+          concurrency: 5
+          prefetch: 10
+      host: ${RABBITMQ_HOST:localhost}
+      port: ${RABBITMQ_PORT:5672}
+      username: ${RABBITMQ_USERNAME:guest}
+      password: ${RABBITMQ_PASSWORD:guest}
+    application:
+      name: lifepulse
+    datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/lifepulse?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+      username: ${DB_USERNAME:root}
+      password: ${DB_PASSWORD:}
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 30
+          max-idle: 15
+          min-idle: 5
+          time-between-eviction-runs: 10s
+    jackson:
+      default-property-inclusion: non_null # JSON处理时忽略非空字段
+    ai:
+      mcp:
+        server:
+          enabled: true
+          type: SYNC
+          name: lifepulse-mcp
+          version: 1.0.0
+          base-url: http://localhost:8081
+          sse-endpoint: /mcp
+          sse-message-endpoint: /mcp/message
+          capabilities:
+            tool: true
+            resource: false
+            prompt: false
+            completion: false
+  mybatis-plus:
+    type-aliases-package: com.lifepulse.entity # 别名扫描包
+  logging:
+    level:
+      com.lifepulse: debug
+  lifepulse:
+    auth:
+      secret: ${JWT_SECRET:}
+      access-ttl-seconds: 1800
+      refresh-ttl-seconds: 604800
+    cache:
+      shop:
+        maximum-size: 1000
+        ttl-seconds: 30
+    ai:
+      provider: openai-compatible
+      base-url: https://api.deepseek.com
+      model: deepseek-flash
+      api-key: ${DEEPSEEK_API_KEY:}
+      analysis-ttl-seconds: 1800
+      history-ttl-seconds: 1800
+      max-history-messages: 20
+    mcp:
+      internal-token: ${MCP_INTERNAL_TOKEN:}

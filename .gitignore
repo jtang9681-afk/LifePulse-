@@ -1,0 +1,59 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+*.log
+logs/
+hs_err_pid*.log
+replay_pid*.log
+
+### Local credentials / developer overrides ###
+.env
+.env.*
+!.env.example
+*credential*
+tokens.txt
+src/main/resources/application-local.yaml
+src/main/resources/application-local.yml
+
+### Personal learning notes (not part of the project) ###
+AGENTS.md
+CURRENT_PROGRESS.md
+DAILY_LOG.md
+WEEKLY_REVIEW.md
+LEARNING_CONTEXT.md
+RESUME_PROJECT.md
+LIFEPULSE.md
+AI学习总计划.md
+build_teaching_cases.py
